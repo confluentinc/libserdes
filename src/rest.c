@@ -23,7 +23,7 @@
 #include "rest.h"
 #include "tinycthread.h"
 
-static once_flag rest_global_init_once = ONCE_FLAG_INIT;
+static tthread_once_flag rest_global_init_once = TTHREAD_ONCE_FLAG_INIT;
 
 static void unittest_url_encode (void);
 
@@ -42,7 +42,7 @@ static void rest_init_cb (void) {
 }
 
 static void rest_init (void) {
-        call_once(&rest_global_init_once, rest_init_cb);
+        tthread_call_once(&rest_global_init_once, rest_init_cb);
 }
 
 
